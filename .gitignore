@@ -1,0 +1,2 @@
+# Local build output from main.ts (the real handoff goes to /output or MAKEFUN_OUTPUT_DIR).
+out/
