@@ -8,7 +8,16 @@
   "www.elgato.com — Black Friday storefront tiles and each product page",
   "levoit.com — product page Sale price / Regular price and %-off label",
   "www.samsung.com — /us/shop/all-deals tiles and each product page",
-  "store.google.com — /us Black Friday hub and each product page"
+  "store.google.com — /us Black Friday hub and each product page",
+  "www.anker.com \\u2014 product page sale price, list price and $-off label",
+  "www.sonos.com \\u2014 /en-us/shop product page with its Save-% label",
+  "us.nothing.tech \\u2014 product page price against the struck-through list",
+  "shokz.com \\u2014 product page 'Regular price / Sale price' pair",
+  "ember.com \\u2014 product page USD list and sale price",
+  "us.govee.com \\u2014 product page price pair and its own 'Lowest Price of the Year' badge",
+  "us.elegoo.com \\u2014 product page USD list and sale price",
+  "www.jbl.com \\u2014 product page sale price against manufacturer list",
+  "www.bose.com \\u2014 product page 'Current Price is / Original Price is' pair"
  ],
  "deals": [
   {

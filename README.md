@@ -7,7 +7,7 @@
 
 A hand-checked Black Friday deal finder built for the **black-friday-deal-finder-01** track.
 
-Eighty real Black Friday 2026 deals across seven major stores and ten product categories,
+Ninety-one real Black Friday 2026 deals across sixteen stores and thirteen product categories,
 read by our agent on Friday 27 November 2026 on the stores' own product pages or price APIs,
 typed out with timestamps, and given an honest verdict on whether each one is really a deal.
 
@@ -18,29 +18,41 @@ deal links out to the store's product page, and the dossier builds through the c
 
 ## The ledger at a glance
 
-- **Deals on the ledger:** 80 items
-- **Stores covered:** 7 retailers
-  - Steam (`store.steampowered.com`) — 13 deals
-  - GOG (`www.gog.com`) — 10 deals
-  - Soundcore (`www.soundcore.com`) — 12 deals
+- **Deals on the ledger:** 91 items
+- **Stores covered:** 16 retailers
   - Elgato (`www.elgato.com`) — 16 deals
-  - Levoit (`levoit.com`) — 8 deals
+  - Steam (`store.steampowered.com`) — 13 deals
+  - Soundcore (`www.soundcore.com`) — 12 deals
   - Samsung US (`www.samsung.com`) — 12 deals
+  - GOG (`www.gog.com`) — 10 deals
   - Google Store US (`store.google.com`) — 9 deals
-- **Categories covered:** 10 groups
+  - Levoit (`levoit.com`) — 8 deals
+  - Anker (`www.anker.com`) — 2 deals
+  - Nothing (`us.nothing.tech`) — 2 deals
+  - Sonos (`www.sonos.com`) — 1 deal
+  - Shokz (`shokz.com`) — 1 deal
+  - JBL (`www.jbl.com`) — 1 deal
+  - Bose (`www.bose.com`) — 1 deal
+  - Ember (`ember.com`) — 1 deal
+  - Govee (`us.govee.com`) — 1 deal
+  - Elegoo (`us.elegoo.com`) — 1 deal
+- **Categories covered:** 13 groups
   - PC games (23)
-  - Headphones & earbuds (11)
-  - Audio & speakers (5)
+  - Headphones & earbuds (16)
   - Creator gear (16)
-  - Smart home (9)
+  - Smart home (10)
   - Appliances (8)
+  - Audio & speakers (6)
   - TVs & video (3)
-  - Monitors & PCs (1)
+  - Travel & charging (2)
   - Phones (2)
   - Wearables (2)
+  - Kitchen & drinkware (1)
+  - Maker & 3D printing (1)
+  - Monitors & PCs (1)
 - **Currency:** USD across every row.
-- **Verification window:** Friday 27 November 2026, 12:20 UTC to 12:38 UTC.
-- **URL verification rate:** 80 / 80 product pages verified. Every store link was loaded in a browser on its own product page; rows whose price could not be confirmed were dropped.
+- **Verification window:** Friday 27 November 2026, 12:20 UTC to 13:47 UTC.
+- **URL verification rate:** 91 / 91 product pages verified. Every store link was loaded on its own product page (via the extractor, or the headless browser where a page renders its price with JavaScript); rows whose price could not be confirmed on the store's own page were dropped, not guessed. 22 candidates are logged in `deals-work.json` with the reason each was excluded.
 
 ---
 
@@ -51,9 +63,9 @@ read on the card:
 
 | Verdict | Count | What it means |
 |:---|:---:|:---|
-| **New low** | 4 | Beats a recent floor the store itself publishes. GOG prints a `Lowest price in the last 30 days before discount:` line under its buy button; where today's price beats that number, the row is a new low and both figures are quoted. |
-| **Strong** | 27 | A deep discount on a current product where the reference price is printed on the same product page as the sale price. |
-| **Routine** | 49 | A shallow cut, a repeat of a price the store already ran, or a cut measured against a reference the seller sets for itself. Most Black Friday discounts fall here, and the ledger says so. |
+| **New low** | 5 | Beats a recent floor the store itself publishes. GOG prints a `Lowest price in the last 30 days before discount:` line under its buy button, and Govee badges its Table Lamp 2 with `Lowest Price of the Year`; where today's price sits under that published number, the row is a new low and both figures are quoted. Both are the seller's own claim, not an independently tracked history, and the cards say so. |
+| **Strong** | 32 | A deep discount on a current product where the reference price is printed on the same product page as the sale price. |
+| **Routine** | 54 | A shallow cut, a repeat of a price the store already ran, or a cut measured against a reference the seller sets for itself. Most Black Friday discounts fall here, and the ledger says so. |
 
 ### What we refuse to round
 
@@ -62,6 +74,8 @@ read on the card:
 3. **Stacked trade-in credit.** Google's deal hub advertises "up to $710 off" on Pixel 10 by bundling a $510 trade-in allowance on top of the cash cut. The ledger lists the cash-only price ($599 down from $799, $200 saving) and notes the trade-in math.
 4. **Rounding down.** Discount percentages are computed from the two printed prices and floored, so a card can never advertise a deeper cut than its own arithmetic.
 5. **Cross-store price comparison.** Where the exact same title appears on multiple stores (for example Cyberpunk 2077 on Steam at $17.99 and on GOG at $16.15), both cards flag the competing listing so the reader knows which store is cheaper.
+6. **A roundup's reference price over the store's own.** The Verge files the CMF Buds Pro 2 as "$35 from $69, 49% off"; Nothing's own US store strikes through $49, not $69. The card records the 29% that is actually visible on the page and names the discrepancy rather than repeating the flattering figure.
+7. **Discounts published without a price.** Peacock's Black Friday page states "66% OFF" and "$2.99 / month for 3 months" but never prints the regular retail price. Rather than divide a percentage we were told, the candidate was dropped: a usual price we did not read is not a usual price.
 
 ---
 
@@ -80,10 +94,12 @@ read on the card:
 
 Four real screenshots captured with Playwright against the local static server:
 
-- `screenshots/1-ledger.jpg` (1280x800, 105 KiB) — Cover view: masthead, summary stats, filter toolbar, and the top row of deals.
-- `screenshots/2-filtered.jpg` (1280x800, 95 KiB) — Filtered view: "New low" verdict and "GOG" store chips active, showing the live count line and matching cards.
-- `screenshots/3-evidence.jpg` (1280x800, 90 KiB) — Evidence view: Cyberpunk 2077 card expanded to show the rating rationale, provenance, check time, and cross-store flag comparing GOG and Steam.
-- `screenshots/4-phone.jpg` (390x844, 41 KiB) — Mobile view: sticky search & sort, horizontally-scrollable chips, and deal cards at iPhone 14 width.
+- `screenshots/1-ledger.jpg` (1280x800, 121 KiB) — Cover view: the sticky filter toolbar (search, sort, facets, live count) pinned at the top with the first full row of deal cards beneath it.
+- `screenshots/2-filtered.jpg` (1280x800, 90 KiB) — Filtered view: "New low" verdict and "GOG" store chips active, showing the live count line ("4 deals shown of 91"), matching cards and their cross-store lines.
+- `screenshots/3-evidence.jpg` (1280x800, 65 KiB) — Evidence view: the Govee Table Lamp 2 card expanded to show the rating rationale, provenance, check time and the store's own "Lowest Price of the Year" claim.
+- `screenshots/4-phone.jpg` (390x844, 40 KiB) — Mobile view: sticky search & sort, horizontally-scrollable chips, and deal cards at iPhone 14 width.
+
+Each screenshot is a real render: the capture script measures the page state it is about to photograph (scroll offset, element boxes, horizontal overflow, complete cards inside the frame) and fails the run if a frame contains no whole card. An expanded card that also carries a cross-store comparison measures ~594px, which cannot fit under the 219px sticky toolbar in an 800px frame, so the evidence shot uses a card without one and cross-store lines are shown in the filtered shot instead.
 
 View mappings are recorded in `shots.json`.
 

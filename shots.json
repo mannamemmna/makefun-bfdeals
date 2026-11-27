@@ -1,6 +1,6 @@
 [
   { "file": "1-ledger.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
   { "file": "2-filtered.jpg", "path": "#/?verdict=new-low&store=GOG", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "3-evidence.jpg", "path": "#/?q=cyberpunk#cyberpunk-2077", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "3-evidence.jpg", "path": "#/?q=govee", "viewport": { "width": 1280, "height": 800 } },
   { "file": "4-phone.jpg", "path": "#/results", "viewport": { "width": 390, "height": 844 } }
 ]
