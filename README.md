@@ -95,7 +95,7 @@ read on the card:
 Four real screenshots captured with Playwright against the local static server:
 
 - `screenshots/1-ledger.jpg` (1280x800, 121 KiB) — Cover view: the sticky filter toolbar (search, sort, facets, live count) pinned at the top with the first full row of deal cards beneath it.
-- `screenshots/2-filtered.jpg` (1280x800, 90 KiB) — Filtered view: "New low" verdict and "GOG" store chips active, showing the live count line ("4 deals shown of 91"), matching cards and their cross-store lines.
+- `screenshots/2-filtered.jpg` (1280x800, 90 KiB) — Filtered view: "New low" verdict and "GOG" store chips active, showing the live count line ("4 deals shown of 91") with three of the four matching cards fully framed, including the one that carries a cross-store line (Witcher 3 Remastered at $18.75 on GOG against $19.99 on Steam).
 - `screenshots/3-evidence.jpg` (1280x800, 65 KiB) — Evidence view: the Govee Table Lamp 2 card expanded to show the rating rationale, provenance, check time and the store's own "Lowest Price of the Year" claim.
 - `screenshots/4-phone.jpg` (390x844, 40 KiB) — Mobile view: sticky search & sort, horizontally-scrollable chips, and deal cards at iPhone 14 width.
 
