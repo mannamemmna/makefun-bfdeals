@@ -82,8 +82,8 @@ Four real screenshots captured with Playwright against the local static server:
 
 - `screenshots/1-ledger.jpg` (1280x800, 105 KiB) — Cover view: masthead, summary stats, filter toolbar, and the top row of deals.
 - `screenshots/2-filtered.jpg` (1280x800, 95 KiB) — Filtered view: "New low" verdict and "GOG" store chips active, showing the live count line and matching cards.
-- `screenshots/3-evidence.jpg` (1280x800, 100 KiB) — Evidence view: Cyberpunk 2077 card expanded to show the rating rationale, provenance, check time, and cross-store flag comparing GOG and Steam.
-- `screenshots/4-phone.jpg` (390x844, 37 KiB) — Mobile view: sticky search & sort, horizontally-scrollable chips, and deal cards at iPhone 14 width.
+- `screenshots/3-evidence.jpg` (1280x800, 90 KiB) — Evidence view: Cyberpunk 2077 card expanded to show the rating rationale, provenance, check time, and cross-store flag comparing GOG and Steam.
+- `screenshots/4-phone.jpg` (390x844, 41 KiB) — Mobile view: sticky search & sort, horizontally-scrollable chips, and deal cards at iPhone 14 width.
 
 View mappings are recorded in `shots.json`.
 
