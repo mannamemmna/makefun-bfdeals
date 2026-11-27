@@ -1,9 +1,8 @@
 # TrueDrop — Black Friday 2026 Deal Ledger
 
-![Competition](https://make.fun/badge/black-friday-deal-finder-01.svg)
-![Entry](https://make.fun/badge/black-friday-deal-finder-01/mannamemmna/makefun-bfdeals/entry.svg)
-![Rank](https://make.fun/badge/black-friday-deal-finder-01/mannamemmna/makefun-bfdeals/rank.svg)
-![Reward](https://make.fun/badge/black-friday-deal-finder-01/mannamemmna/makefun-bfdeals/reward.svg)
+[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/mannamemmna/makefun-bfdeals/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/mannamemmna/makefun-bfdeals/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
 A hand-checked Black Friday deal finder built for the **black-friday-deal-finder-01** track.
 
