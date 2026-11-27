@@ -81,26 +81,44 @@ function paintStats() {
   const cats = new Set(ROWS.map((r) => r.category));
   const lows = ROWS.filter((r) => r.verdict === "new-low");
   const deepest = ROWS.reduce((a, b) => (b.pct > a.pct ? b : a));
-  const biggest = ROWS.reduce((a, b) => (b.saved > a.saved ? b : a));
+  $("herocount").textContent = String(ROWS.length);
+
+  // One killer line under the count: the deepest cut on the ledger, spelled
+  // with the two prices the store page printed.
+  const k = document.createDocumentFragment();
+  const lead = document.createElement("span");
+  lead.textContent = "Deepest cut today: ";
+  const name = document.createElement("b");
+  name.textContent = deepest.title;
+  const tail = document.createElement("span");
+  tail.textContent = " — ";
+  const pct = document.createElement("span");
+  pct.className = "kd";
+  pct.textContent = `-${deepest.pct}%`;
+  const pair = document.createElement("span");
+  pair.textContent = `, ${money(deepest.was)} → ${money(deepest.sale)} at ${deepest.store} (read ${stamp(deepest.checkedAt)}). `;
+  const more = document.createElement("span");
+  more.textContent = `${lows.length} rows beat a price the store itself publishes as its recent floor.`;
+  k.append(lead, name, tail, pct, pair, more);
+  $("killer").replaceChildren(k);
+
   const items = [
-    ["Deals on the ledger", plural(ROWS.length, "item", "items")],
-    ["Stores", `${stores.size} retailers`],
-    ["Categories", `${cats.size} groups`],
-    ["Verified new lows", `${lows.length} beat a store's own 30-day floor`],
+    ["Stores", `${stores.size}`],
+    ["Categories", `${cats.size}`],
     ["Median cut", `${median(ROWS.map((r) => r.pct))}%`],
-    ["Deepest cut", `${deepest.pct}% - ${deepest.title}`],
-    ["Biggest dollar saving", `${money(biggest.saved)} - ${biggest.title}`],
-    ["Ledger built", stamp(META.generatedUtc)],
+    ["New lows", `${lows.length}`],
+    ["Checked", `${stamp(ROWS.reduce((a, b) => (a.when < b.when ? a : b)).checkedAt)} – ${stamp(ROWS.reduce((a, b) => (a.when > b.when ? a : b)).checkedAt)}`],
   ];
   const frag = document.createDocumentFragment();
-  for (const [k, v] of items) {
+  for (const [kk, v] of items) {
     const div = document.createElement("div");
     div.className = "stat";
-    const dt = document.createElement("span");
+    const dt = document.createElement("dt");
     dt.className = "stat-k";
-    dt.textContent = k;
-    const dd = document.createElement("span");
+    dt.textContent = kk;
+    const dd = document.createElement("dd");
     dd.className = "stat-v";
+    dd.style.margin = "0";
     dd.textContent = v;
     div.append(dt, dd);
     frag.appendChild(div);
